@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101a25" />
+  <title>MULTIVERSE — The Collapsed Dimensions</title>
+  <link rel="stylesheet" href="./style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="loading-screen">
+    <div class="loading-logo">MULTIVERSE</div>
+    <div class="loading-sub">THE COLLAPSED DIMENSIONS</div>
+    <div class="loading-bar"><span></span></div>
+    <p>Đang khởi tạo thế giới...</p>
+  </div>
+
+  <div id="game">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">M</span><span>MULTIVERSE</span></div>
+      <div class="top-info"><span class="online-dot"></span> THẾ GIỚI ĐƠN • BẢN DEMO</div>
+      <button id="pause-btn" class="small-btn">Ⅱ TẠM DỪNG</button>
+    </header>
+
+    <section class="hud">
+      <div class="player-card panel">
+        <div class="avatar">⚔</div>
+        <div class="player-meta">
+          <strong>Nhà thám hiểm</strong>
+          <small id="level-label">CẤP 1 • TÂN BINH</small>
+          <div class="xp-track"><span id="xp-fill"></span></div>
+        </div>
+      </div>
+      <div class="vitals panel">
+        <div class="vital-row"><span>❤</span><div class="meter health"><i id="health-fill"></i></div><b id="health-text">100/100</b></div>
+        <div class="vital-row"><span>✦</span><div class="meter energy"><i id="energy-fill"></i></div><b id="energy-text">100/100</b></div>
+      </div>
+      <div class="resource-card panel">
+        <div>🪙 <b id="gold-count">0</b></div>
+        <div>🧱 <b id="block-count">24</b></div>
+      </div>
+    </section>
+
+    <div class="crosshair"><span></span><i></i></div>
+    <div id="target-label" class="target-label"></div>
+
+    <aside class="quest panel">
+      <div class="quest-heading">✧ NHIỆM VỤ KHỞI ĐẦU</div>
+      <strong>Khám phá vùng đất mới</strong>
+      <p>Hãy di chuyển, thu thập tài nguyên và đánh bại sinh vật đầu tiên.</p>
+      <div class="quest-progress"><span id="quest-fill"></span></div>
+      <small id="quest-progress-text">Tiến độ: 0/3</small>
+    </aside>
+
+    <div class="minimap panel">
+      <div class="map-title">BẢN ĐỒ KHU VỰC</div>
+      <div class="map-grid"><span class="map-player">▲</span><span class="map-north">N</span></div>
+      <small>GREEN KINGDOM</small>
+    </div>
+
+    <div class="controls-hint panel">
+      <b>ĐIỀU KHIỂN</b>
+      <span><kbd>W A S D</kbd> Di chuyển</span>
+      <span><kbd>SPACE</kbd> Nhảy</span>
+      <span><kbd>SHIFT</kbd> Chạy</span>
+      <span><kbd>Chuột trái</kbd> Đánh / phá</span>
+      <span><kbd>Chuột phải</kbd> Đặt block</span>
+      <span><kbd>1–5</kbd> Chọn vật phẩm</span>
+      <span><kbd>ESC</kbd> Mở menu</span>
+    </div>
+
+    <div class="bottom-ui">
+      <div class="mode-label panel"><small>CHẾ ĐỘ</small><strong id="mode-name">SURVIVAL WORLD</strong></div>
+      <div id="hotbar" class="hotbar panel">
+        <button class="slot selected" data-slot="0"><span>⚔</span><small>1</small></button>
+        <button class="slot" data-slot="1"><span>🪓</span><small>2</small></button>
+        <button class="slot" data-slot="2"><span>🧱</span><small>3</small></button>
+        <button class="slot" data-slot="3"><span>🌿</span><small>4</small></button>
+        <button class="slot" data-slot="4"><span>🧪</span><small>5</small></button>
+      </div>
+      <div class="action-buttons">
+        <button id="attack-btn" class="action-btn">⚔<small>TẤN CÔNG</small></button>
+        <button id="build-btn" class="action-btn">▦<small>XÂY DỰNG</small></button>
+      </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <div id="pause-menu" class="overlay hidden">
+      <div class="menu-card panel">
+        <div class="menu-kicker">THE COLLAPSED DIMENSIONS</div>
+        <h1>THẾ GIỚI TẠM DỪNG</h1>
+        <p>Hành trình của bạn vẫn đang chờ phía trước.</p>
+        <button id="resume-btn" class="primary-btn">TIẾP TỤC</button>
+        <div class="menu-divider"></div>
+        <h3>CHẾ ĐỘ CHƠI</h3>
+        <div class="mode-grid">
+          <button data-mode="SURVIVAL WORLD" class="mode-option active">🌲<b>Sinh tồn</b><small>Khám phá & xây dựng</small></button>
+          <button data-mode="BATTLE ROYALE" class="mode-option">🎯<b>Battle Royale</b><small>Bản thử nghiệm đấu trường</small></button>
+          <button data-mode="ARENA 5V5" class="mode-option">🏆<b>Arena 5v5</b><small>Đấu trường MOBA mẫu</small></button>
+          <button data-mode="CREATIVE WORLD" class="mode-option">🧰<b>Sáng tạo</b><small>Xây dựng tự do</small></button>
+        </div>
+        <p class="menu-note">Các chế độ Battle Royale và Arena hiện là khu vực thử nghiệm giao diện; chưa có trận đấu trực tuyến hoàn chỉnh.</p>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
